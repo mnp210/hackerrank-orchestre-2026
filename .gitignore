@@ -1,0 +1,39 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Credentials & local config
+.env
+.env.*
+*.key
+*.pem
+
+# Generated run outputs & local logs
+output.csv
+traces/
+code/run_summary.json
+*.log
+
+# Official competition dataset (excluded for licensing/redistribution reasons; copy locally to reproduce)
+dataset/*.sqlite
+dataset/*.sqlite-*
+dataset/*.csv
+dataset/output_json.md
+dataset/campaign_briefs/
+dataset/media/
+
+# Archives & local backups
+*.zip
+backup_*/
+submission_package/
+submission-stage/
+independent_audit/
+*.tmp
+.DS_Store
+Thumbs.db
