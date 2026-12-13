@@ -1,0 +1,12 @@
+erDiagram
+    MARKETING_REQUESTS ||--o{ CASE_SCOPES : has_case_id
+    MARKETING_REQUESTS }o--|| CAMPAIGN_BRIEFS : references_campaign
+    CAMPAIGN_BRIEFS ||--o{ ADS : defines
+    CASE_SCOPES ||--o{ DELIVERY_REPORT : runs_in
+    ADS ||--o{ DELIVERY_REPORT : served_as
+    DELIVERY_REPORT ||--o{ OUTCOME_REPORTS : records
+    DELIVERY_REPORT ||--o{ SECONDARY_REPORTS : measures
+    DELIVERY_REPORT ||--o{ VIDEO_SEGMENT_METRICS : tracks
+    DELIVERY_REPORT ||--o{ AB_TESTS : assigned_to_arm
+    CASE_SCOPES ||--o{ AD_LIMITS : constrains
+    ADS ||--o{ AD_LIMITS : constrains

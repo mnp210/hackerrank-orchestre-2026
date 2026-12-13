@@ -1,0 +1,16 @@
+flowchart TD
+    S[Candidate Ad + Scope] --> E1{Scope eligible == 1\nand delivered <= as_of?}
+    E1 -- No --> X1[Exclude candidate]
+    E1 -- Yes --> E2{Cap > 0 and\nremaining_capacity != 0?}
+    E2 -- No --> X2[Block capacity == 0]
+    E2 -- Yes --> E3{Creative / OCR / pixel\ngate passes?}
+    E3 -- No --> X3[Block non-compliant asset]
+    E3 -- Yes --> E4{Secondary rate\nconfirmed & meets limit?}
+    E4 -- No --> X4[Reject pending / violated secondary]
+    E4 -- Yes --> E5{Settled outcomes >= min_sample\nand objective valid?}
+    E5 -- No --> X5[Exclude insufficient evidence]
+    E5 -- Yes --> F[Fundable Candidate Queue]
+    F --> M{Objective / Rule Mode}
+    M -- full-budget net_value --> FB[Select single max positive net-value booking]
+    M -- indivisible block --> IB[Select single max projected complete block]
+    M -- standard --> WF[Proportional water-fill under pair + scope caps]

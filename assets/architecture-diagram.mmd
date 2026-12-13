@@ -1,0 +1,8 @@
+flowchart LR
+    A[Marketing Request\ndataset/marketing_requests.csv] --> B[Evidence Retrieval\ncode/da_evidence.py]
+    B --> C[Temporal Cutoff & Reconciliation\nas_of filter + snapshot dedup]
+    C --> D[Performance & Constraint Analysis\nprimary + secondary + caps + creative/OCR]
+    D --> E[Deterministic Allocation\nwater-fill / full-budget / single-block]
+    E --> F[A/B Comparison & Test Feasibility\nanalyzed pooling or proposed cost/deadline]
+    F --> G[Output Generation\noutput.csv + traces/agent_trace.jsonl]
+    G --> H[Independent Evaluator\ncode/evaluate.py -> evaluation/evaluation.md]

@@ -1,0 +1,25 @@
+# Technical Glossary (Beginner-Friendly)
+
+- **Deterministic system:** A program that produces the exact same byte-for-byte output every time it runs on the same inputs, with no randomness or nondeterministic model sampling.
+- **LLM (Large Language Model):** An AI model trained on text to understand or generate natural language. Here `code/llm.py` is optional and used zero times in the verified run.
+- **SQLite:** A lightweight, serverless file-based SQL database engine built directly into Python (`sqlite3`). Each `.sqlite` file in `dataset/` stores one campaign table.
+- **SQL JOIN:** Combining rows from two database tables by matching a shared ID column (for example, joining `delivery_report` to `case_scopes` on `scope_id`).
+- **Hash table:** A fast data structure mapping keys to values in roughly constant $O(1)$ average lookup time instead of scanning lists linearly.
+- **Dictionary (`dict`):** Python's built-in hash table type, heavily used in `agent.py` and `evaluate.py` to index deliveries, outcomes, and limits by ID.
+- **Heap (Priority Queue):** A tree-based structure keeping the smallest or largest element at the top for fast top-item retrieval. (Here, candidate iteration relies on sorted keys and proportional water-filling passes.)
+- **Time complexity:** A measure (often written in Big-$O$ notation) of how execution time scales as input size grows. Pre-indexing deliveries and limits into dictionaries avoids $O(N^2)$ nested database scans.
+- **Data leakage:** Accidentally letting future information or post-cutoff labels influence a decision that must only use facts known at decision time (`as_of`).
+- **Temporal cutoff (`as_of`):** The strict "as-of" calendar date after which no deliveries, outcome settlements, secondary reports, or ad limits may be read.
+- **CTR (Click-Through Rate):** Percentage of impressions that receive clicks: $\text{clicks} / \text{impressions}$.
+- **CPC (Cost Per Click):** Average spend per click: $\text{spend} / \text{clicks}$.
+- **CPA (Cost Per Acquisition / Outcome):** Average spend per confirmed qualifying order or action: $\text{spend} / \text{settled\_outcomes}$ (called `cost_per_outcome` here).
+- **ROAS (Return on Ad Spend):** Gross value generated divided by ad spend ($\text{revenue} / \text{spend}$).
+- **A/B testing:** Controlled experiments comparing two versions (`arm_01` vs. `arm_02`) that ideally differ by only one isolated element while holding audience, placement, and offer fixed.
+- **Conversion rate:** Share of clicks or interactions that result in a completed qualifying outcome.
+- **Net value:** Profit remaining after subtracting per-unit incentives and media spend from total signed contribution: $(\text{contribution} - \text{incentive}) \times \text{outcomes} - \text{spend}$.
+- **Regression testing:** Re-running targeted tests after fixing bugs to verify previously repaired edge cases never break again.
+- **Adversarial testing:** Intentionally mutating valid outputs with subtle rule violations (e.g., future limits, CRLF endings, tampered rates) to verify the evaluator catches cheating.
+- **Independent evaluator:** A separate verification program (`code/evaluate.py`) that shares no calculation code with the agent and recomputes ground truth directly from raw data.
+- **Clean-room testing:** Extracting only the packaged submission files into an isolated folder with a brand-new virtual environment to prove nothing relies on hidden files or local machine paths.
+- **OCR (Optical Character Recognition):** Software that reads printed or rendered text out of image pixels (used here via Windows WinRT `OcrEngine` to inspect store addresses and PDF covers).
+- **Fulfillment capacity:** Real-world physical or operational inventory slots (`ad_limits.remaining_capacity`, measured in fulfillment units—not USD dollars; only `0` blocks spend).
