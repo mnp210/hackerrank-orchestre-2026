@@ -1,0 +1,2 @@
+case_id,campaign_id,question,as_of,decision_deadline,budget_usd,objective,success_event,outcome_value_usd,incentive_cost_usd,secondary_metric,secondary_operator,secondary_limit_pct
+case_demo_01,campaign_demo,"Allocate remaining budget for lowest cost per confirmed order while keeping return rate <= 8%.",2026-08-15,2026-08-20,100.0,cost_per_outcome,confirmed_order,,,return_rate,<=,8.0
