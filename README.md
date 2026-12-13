@@ -37,7 +37,7 @@ A deterministic, auditable, zero-hallucination AI-engineering solution for the *
 
 ## 1. Project Title and Description
 
-**`hackerrank-orchestre`** is the complete verified codebase, evaluation framework, test suite, and documentation for **HackerRank Orchestrate December 2026 ("Are the Campaigns Working?")**. It determines how to allocate remaining marketing campaign budgets across **30 client campaigns** and **500 requests** using temporally valid SQLite evidence, hard financial and risk limits, real image/video analysis, and independently verified outputs.
+**`hackerrank-orchestre-2026`** is the complete verified codebase, evaluation framework, test suite, and documentation for **HackerRank Orchestrate December 2026 ("Are the Campaigns Working?")**. It determines how to allocate remaining marketing campaign budgets across **30 client campaigns** and **500 requests** using temporally valid SQLite evidence, hard financial and risk limits, real image/video analysis, and independently verified outputs.
 
 ---
 
@@ -253,8 +253,8 @@ See [docs/evaluation-and-testing.md](docs/evaluation-and-testing.md).
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/mnp210/hackerrank-orchestre.git
-cd hackerrank-orchestre
+git clone https://github.com/mnp210/hackerrank-orchestre-2026.git
+cd hackerrank-orchestre-2026
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -262,8 +262,8 @@ pip install -r requirements.txt
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/mnp210/hackerrank-orchestre.git
-cd hackerrank-orchestre
+git clone https://github.com/mnp210/hackerrank-orchestre-2026.git
+cd hackerrank-orchestre-2026
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -342,7 +342,7 @@ See [docs/limitations.md](docs/limitations.md) and [docs/debugging-and-remediati
 ## 24. Project Structure
 
 ```text
-hackerrank-orchestre/
+hackerrank-orchestre-2026/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
